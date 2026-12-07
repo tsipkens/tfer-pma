@@ -120,9 +120,9 @@
     const rows = [...state.zs].sort().filter(z => z > 0).map(z => {
       const m = z * sp.m_star;
       const d = (m / prop.m0) ** (1 / prop.Dm);
-      return `<tr><td>+${z}</td><td>${show(m * 1e18)}</td><td>${show(d)}</td></tr>`;
+      return `<tr><td>+${z}</td><td>${show(m * 1e18)}</td><td>${show(d)}</td><td>${show(m / (z * PMA.E))}</td></tr>`;
     });
-    $('out-table').innerHTML = rows.join('') || '<tr><td colspan="3">Select a charge state</td></tr>';
+    $('out-table').innerHTML = rows.join('') || '<tr><td colspan="4">Select a charge state</td></tr>';
   }
 
   /* ---------- setpoint mode ---------- */
