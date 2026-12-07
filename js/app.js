@@ -94,7 +94,7 @@
     }
 
     const mVec = X.map(x => x * sp.m_star);
-    const zList = [0, 1, 2, 3, 4];
+    const zList = [...state.zs];
     const series = {};
     for (const c of CASES) {
       if ((c === 'W1' || c === 'W1_diff') && !w1ok) continue;
