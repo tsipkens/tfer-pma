@@ -1,433 +1,235 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>tfer-pma | PMA transfer function evaluator</title>
-  <meta name="description"
-    content="Viz demonstrating the transfer function of the particle mass analyer (PMA) from Sipkens et al. (2020).">
-  <meta name="keywords"
-    content="aerosol, particle mass analyzer, PMA, centrifugal particle mass analyzer, CPMA, aerosol particle mass analyzer, APM, particle mass, sipkens">
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>tfer-pma | PMA transfer function evaluator</title>
+   <meta name="description" content="Interactive evaluator for the transfer function of particle mass analyzers (APM and CPMA), from Sipkens et al. (2020).">
+   <meta name="author" content="Timothy A. Sipkens">
+   <meta name="robots" content="index,follow,max-image-preview:large">
+   <meta name="theme-color" content="#FFFFFF">
+   <meta name="color-scheme" content="light dark">
+   <link rel="canonical" href="https://tsipkens.github.io/tfer-pma/">
 
-  <meta name="title" property="og:title" content="PMA transfer function evaluator">
-  <meta name="image" property="og:image" content="docs/imgs/pytferpma_preview.png">
-  <meta name="author" content="Timothy Sipkens">
+   <!-- Security: limit what the page may load or run (GitHub Pages cannot send these as HTTP headers) -->
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://ka-f.fontawesome.com https://kit.fontawesome.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Open Graph / social cards -->
+   <meta property="og:type" content="website">
+   <meta property="og:url" content="https://tsipkens.github.io/tfer-pma/">
+   <meta property="og:title" content="tfer-pma | PMA transfer function evaluator">
+   <meta property="og:site_name" content="tfer-pma">
+   <meta property="og:description" content="Interactive evaluator for the transfer function of particle mass analyzers (APM and CPMA).">
+   <meta property="og:image" content="https://tsipkens.github.io/tfer-pma/docs/imgs/pytferpma_preview.png">
+   <meta property="og:image:alt" content="Transfer functions of a particle mass analyzer plotted against particle mass">
+   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/png" href="docs/imgs/favicon.png">
+   <link rel="icon" type="image/png" href="docs/imgs/favicon.png">
 
-  <!-- Load d3.js -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://d3js.org/d3.v4.js"></script>
-  <script src="https://unpkg.com/mathjs/lib/browser/math.js" type="text/javascript"></script>
+   <!-- Outfit -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Used for mathematical optimization -->
-  <script src="https://unpkg.com/optimization-js@latest/dist/optimization.js" type="text/javascript"></script>
+   <!-- Icons -->
+   <script src="https://kit.fontawesome.com/58cf1bb60d.js" crossorigin="anonymous" defer></script>
 
-  <script src="js/tfer_pma.js"></script>
+   <link rel="stylesheet" href="style.css">
+   <script src="js/theme.js"></script>
+   <script src="js/tfer_pma.js" defer></script>
+   <script src="js/plot.js" defer></script>
+   <script src="js/app.js" defer></script>
+   <script src="js/site.js" defer></script>
 
-  <!-- Import font awesome icons -->
-  <script src="https://kit.fontawesome.com/58cf1bb60d.js" crossorigin="anonymous"></script>
-
-  <!-- Load fonts -->
-  <link href="https://fonts.cdnfonts.com/css/gotham-narrow" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/gotham" rel="stylesheet">
-  <link href="generic.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-
-
-  <meta name="theme-color" content="#121212">
-  <meta name="color-scheme" content="light dark" />
-
-  <script>
-    // Initialize light/dark mode.
-    const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-    var dark = prefersDarkScheme.matches;
-
-    // Apply appropriate theme.
-    function toggleNight() {
-      dark = !dark;
-
-      // Swap CSS.
-      document.body.classList.toggle("dark-theme");
-
-      // Update background color
-      if (dark) {
-        document.querySelector(':root').style.setProperty('--background-color', '#0D1117');
-        document.querySelector(':root').style.setProperty('--line-color2', 'white');
-      } else {
-        document.querySelector(':root').style.setProperty('--background-color', '#FDFDFD');
-        document.querySelector(':root').style.setProperty('--line-color2', 'black');
-      }
-
-      scrollFunction();
-    };
-  </script>
-
+   <script type="application/ld+json">
+   {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "tfer-pma",
+     "description": "Interactive evaluator for the transfer function of particle mass analyzers (APM and CPMA).",
+     "url": "https://tsipkens.github.io/tfer-pma/",
+     "applicationCategory": "ScientificApplication",
+     "operatingSystem": "Any (web browser)",
+     "isAccessibleForFree": true,
+     "license": "https://opensource.org/licenses/MIT",
+     "codeRepository": "https://github.com/tsipkens/tfer-pma",
+     "author": { "@type": "Person", "name": "Timothy A. Sipkens", "url": "https://tsipkens.github.io/" },
+     "isBasedOn": { "@type": "ScholarlyArticle", "name": "New approaches to calculate the transfer function of particle mass analyzers", "url": "https://doi.org/10.1080/02786826.2019.1680794" }
+   }
+   </script>
 </head>
+<body>
 
-
-<body onload="if (dark) { dark = !dark; toggleNight(); }">
-
-  <div id="header">
-    <div id="colorbar"></div>
-  </div>
-
-  <div class="pre-main">
-    <div class="main">
-
-      <div id="light-dark-toggle-inpage">
-        <button onclick="toggleNight()" class="light-dark-toggle">
-           <span><i class="fas fa-moon" id="moon"></i></span>
-           <span><i class="fas fa-sun" id="sun"></i></span>
-        </button>
+   <header class="top">
+      <div class="wrap head">
+         <a class="brand" href="#" aria-label="tfer-pma, back to top"><span class="brand-name">tfer-<b>pma</b></span></a>
+         <nav class="nav" aria-label="Sections">
+            <a data-nav="tool" href="#tool">Evaluator</a>
+            <a data-nav="notes" href="#notes">Notes</a>
+            <a data-nav="cite" href="#cite">Cite</a>
+         </nav>
+         <div class="tools">
+            <a class="btn icon gh" href="https://github.com/tsipkens/tfer-pma" aria-label="GitHub repository" title="GitHub repository"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <button class="dn" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle theme">
+               <span class="dn-track"><span class="dn-stars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dn-cloud"></span></span>
+               <span class="dn-knob"><i></i><i></i><i></i></span>
+            </button>
+            <button class="btn icon menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+         </div>
       </div>
+   </header>
 
-      <a class="anchor" id="h1"></a>
-
-      <h1 class="title">tfer-pma.</h1>
-
-      <h2 class="subtitle">A particle mass analyzer<br>transfer function<br>evaluator.</h2>
-
-      <div class="imgwrap">
-        <img src="docs/imgs/top_a.svg" id="img1">
-        <img src="docs/imgs/top_b.svg" id="img2">
-        <img src="docs/imgs/top_a_dark.svg" id="img1d">
-        <img src="docs/imgs/top_b_dark.svg" id="img2d">
+   <div class="scrim" id="scrim"></div>
+   <aside class="drawer" id="drawer" aria-label="Menu" inert>
+      <div class="drawer-head">
+         <span class="drawer-title">Menu</span>
+         <button class="btn icon" id="menuClose" type="button" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+         </button>
       </div>
+      <nav aria-label="Sections">
+         <a data-nav="tool" href="#tool">Evaluator</a>
+         <a data-nav="notes" href="#notes">Notes</a>
+         <a data-nav="cite" href="#cite">Cite</a>
+         <a href="https://github.com/tsipkens/tfer-pma">GitHub</a>
+      </nav>
+   </aside>
 
+   <main class="wrap">
 
-      <div class="head-div">
-        <div class="h2-container">
-          <h2>Introduction</h2>
-        </div>
+      <section class="intro">
+         <h1>PMA transfer <b>functions</b></h1>
+         <p class="lede">Evaluate the transfer function of an aerosol particle mass analyzer (APM) or centrifugal particle mass analyzer (CPMA) for your own geometry, flow and setpoint.</p>
+         <div class="links">
+            <a class="btn text" href="https://doi.org/10.1080/02786826.2019.1680794"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper</a>
+            <a class="btn text" href="https://github.com/tsipkens/tfer-pma"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+         </div>
+      </section>
+
+      <section id="tool">
+         <h2 class="tool-title">Evaluator</h2>
+         <div class="tool">
+
+            <!-- plot and readouts -->
+            <div class="tool-main">
+               <div class="panel">
+                  <div class="plot-head">
+                     <h3>Transfer function</h3>
+                     <div class="chips" id="keys" role="group" aria-label="Cases to plot">
+                        <button type="button" class="key" data-id="1C" aria-pressed="true" title="Case 1C: recommended over Case 1S"><i class="sw"></i>1C</button>
+                        <button type="button" class="key" data-id="1C_diff" aria-pressed="true" title="Case 1C with diffusion"><i class="sw dash"></i>1C + diffusion</button>
+                        <button type="button" class="key" data-id="1S" aria-pressed="false" title="Case 1S: Ehara et al. and Olfert and Collings"><i class="sw"></i>1S</button>
+                        <button type="button" class="key" data-id="W1" aria-pressed="true" title="Case W1: exact, but only when &omega;2/&omega;1 = 1"><i class="sw thin"></i>W1</button>
+                        <button type="button" class="key" data-id="W1_diff" aria-pressed="true" title="Case W1 with diffusion (&omega;2/&omega;1 = 1 only)"><i class="sw thin dash"></i>W1 + diffusion</button>
+                     </div>
+                  </div>
+                  <div class="plot" id="plot"></div>
+                  <div class="plot-foot">
+                     <div class="group">
+                        <span class="hint">Charge states</span>
+                        <div class="chips" id="zs" role="group" aria-label="Integer charge states">
+                           <button type="button" class="chip z" data-z="0" aria-pressed="true">0</button>
+                           <button type="button" class="chip z" data-z="1" aria-pressed="true">+1</button>
+                           <button type="button" class="chip z" data-z="2" aria-pressed="true">+2</button>
+                           <button type="button" class="chip z" data-z="3" aria-pressed="true">+3</button>
+                           <button type="button" class="chip z" data-z="4" aria-pressed="true">+4</button>
+                        </div>
+                     </div>
+                     <button type="button" class="switch" id="charging" role="switch" aria-checked="false" title="Weights each charge state by its fraction: Gopalakrishnan below z = 3, Wiedensohler above"><i></i>Include charging</button>
+                  </div>
+               </div>
+
+               <div class="panel">
+                  <div class="stats" aria-live="polite">
+                     <div class="stat"><span>Angular speed</span><b id="out-omega">-</b><small id="out-rpm"></small></div>
+                     <div class="stat"><span>Voltage</span><b id="out-V">-</b><small>V</small></div>
+                     <div class="stat"><span>Resolution, R<sub>m</sub></span><b id="out-Rm">-</b></div>
+                  </div>
+                  <table class="mini">
+                     <thead><tr><th>Charge</th><th>Mass (fg)</th><th>Mobility diameter (nm)</th></tr></thead>
+                     <tbody id="out-table"></tbody>
+                  </table>
+               </div>
+            </div>
+
+            <!-- controls -->
+            <div class="tool-side">
+               <div class="panel">
+                  <div class="panel-head"><h3>Presets</h3></div>
+                  <div class="chips" id="presets" role="group" aria-label="Preset conditions">
+                     <button type="button" class="chip" data-preset="apm" aria-pressed="false">APM</button>
+                     <button type="button" class="chip" data-preset="cpma" aria-pressed="false">CPMA</button>
+                     <button type="button" class="chip" data-preset="ehara" aria-pressed="false" title="Ehara et al. (1996), Fig. 8c (uniform flow only)">Ehara, Fig. 8c</button>
+                     <button type="button" class="chip" data-preset="olfert" aria-pressed="false" title="Olfert and Collings (2005), Fig. 5a (Couette CPMA curve)">Olfert and Collings, Fig. 5a</button>
+                  </div>
+               </div>
+
+               <div class="panel">
+                  <div class="panel-head"><h3>Setpoint</h3></div>
+                  <div class="seg" id="modes" role="group" aria-label="Second setpoint variable">
+                     <button type="button" data-mode="Rm" aria-pressed="true">Resolution</button>
+                     <button type="button" data-mode="V" aria-pressed="false">Voltage</button>
+                     <button type="button" data-mode="omega" aria-pressed="false">Speed</button>
+                  </div>
+                  <div class="fields">
+                     <div class="field"><label for="m">Mass, m*</label><div class="input"><input id="m" type="number" inputmode="decimal" step="any" min="0"><span class="unit">fg</span></div></div>
+                     <div class="field"><label for="second" id="second-label">Resolution</label><div class="input" id="second-wrap"><input id="second" type="number" inputmode="decimal" step="any" min="0"><span class="unit" id="second-unit"></span></div></div>
+                  </div>
+               </div>
+
+               <div class="panel">
+                  <div class="panel-head"><h3>Classifier</h3></div>
+                  <div class="fields">
+                     <div class="field"><label for="r1">Inner radius</label><div class="input"><input id="r1" type="number" inputmode="decimal" step="any" min="0"><span class="unit">cm</span></div></div>
+                     <div class="field"><label for="r2">Outer radius</label><div class="input"><input id="r2" type="number" inputmode="decimal" step="any" min="0"><span class="unit">cm</span></div></div>
+                     <div class="field"><label for="L">Length</label><div class="input"><input id="L" type="number" inputmode="decimal" step="any" min="0"><span class="unit">cm</span></div></div>
+                     <div class="field"><label for="Q">Flow rate</label><div class="input"><input id="Q" type="number" inputmode="decimal" step="any" min="0"><span class="unit">LPM</span></div></div>
+                     <div class="field"><label for="w">&omega;<sub>2</sub>/&omega;<sub>1</sub></label><div class="input no-unit"><input id="w" type="number" inputmode="decimal" step="any" min="0"></div></div>
+                  </div>
+                  <p class="error" id="error" role="alert" hidden></p>
+               </div>
+
+               <div class="panel">
+                  <div class="panel-head"><h3>Particles</h3></div>
+                  <div class="fields">
+                     <div class="field"><label for="Dm" title="Mass-mobility exponent">Exponent, D<sub>m</sub></label><div class="input no-unit"><input id="Dm" type="number" inputmode="decimal" step="any" min="0"></div></div>
+                     <div class="field"><label for="rho">&rho;<sub>eff,100</sub></label><div class="input"><input id="rho" type="number" inputmode="decimal" step="any" min="0"><span class="unit">kg/m&sup3;</span></div></div>
+                  </div>
+               </div>
+            </div>
+
+         </div>
+      </section>
+
+      <section id="notes">
+         <h2>Notes</h2>
+         <div class="prose">
+            <p>APM conditions correspond to &omega;<sub>2</sub>/&omega;<sub>1</sub> = 1 and CPMA conditions are typically &omega;<sub>2</sub>/&omega;<sub>1</sub> = 0.9696. Doubling the length to 40 cm roughly approximates two devices in series: diffusion is then much larger, giving smooth, Gaussian-like curves even for m* &asymp; 5 fg with distinct charging peaks.</p>
+            <p>Case 1S, following the approach of <a href="https://doi.org/10.1016/0021-8502(95)00562-5">Ehara et al. (1996)</a>, produces several anomalies. In the default settings, the z = 1 transfer function increases linearly for m/m* &gt; 2 when Case 1S is enabled. This follows from solving for the equilibrium radius and shows a limitation of that approach. Uncharged (z = 0) contributions are also affected. The method is generally stable for &omega;<sub>2</sub>/&omega;<sub>1</sub> = 1, the case that Ehara et al. intended. Case 1C is recommended otherwise.</p>
+            <p>The same functions are available as <a href="https://github.com/tsipkens/mat-tfer-pma">Matlab</a>, <a href="https://github.com/tsipkens/tfer-pma/tree/master/py">Python</a> and <a href="https://github.com/tsipkens/tfer-pma/tree/master/js">JavaScript</a> code, and the Matlab package is used in <a href="https://github.com/tsipkens/bidias">bidias</a>.</p>
+         </div>
+      </section>
+
+      <section id="cite">
+         <h2>Citing this work</h2>
+         <ol class="refs">
+            <li><span class="n">[1]</span><div>T. A. Sipkens, J. S. Olfert, S. N. Rogak. New approaches to calculate the transfer function of particle mass analyzers. <i>Aerosol Science and Technology</i> <b>54</b>, 111-127 (2020). <a href="https://doi.org/10.1080/02786826.2019.1680794">10.1080/02786826.2019.1680794</a>
+               <p>Cite this paper when referring to the underlying functions. Code supporting this tool is open source in the <a href="https://github.com/tsipkens/tfer-pma">associated repository</a>.</p></div></li>
+            <li><span class="n">[2]</span><div>K. Ehara, C. Hagwood, K. J. Coakley. Novel method to classify aerosol particles according to their mass-to-charge ratio: aerosol particle mass analyser. <i>Journal of Aerosol Science</i> <b>27</b>, 217-234 (1996). <a href="https://doi.org/10.1016/0021-8502(95)00562-5">10.1016/0021-8502(95)00562-5</a></div></li>
+            <li><span class="n">[3]</span><div>J. S. Olfert, N. Collings. New method for particle mass classification: the Couette centrifugal particle mass analyzer. <i>Journal of Aerosol Science</i> <b>36</b>, 1338-1352 (2005). <a href="https://doi.org/10.1016/j.jaerosci.2005.03.006">10.1016/j.jaerosci.2005.03.006</a></div></li>
+         </ol>
+      </section>
+
+   </main>
+
+   <footer class="foot">
+      <div class="wrap foot-in">
+         <span>By <a href="https://tsipkens.github.io/">Timothy A. Sipkens</a> · <a href="https://github.com/tsipkens">@tsipkens</a></span>
+         <a href="#">Back to top</a>
       </div>
-
-      <p align="justify">
-        This web app examines the transfer function of particle mass analyzers,
-        like the centrifugal particle mass analyer (CPMA) or aerosol particle
-        mass analyzer (APM).
-        We refer the reader to
-        <a href="https://doi.org/10.1080/02786826.2019.1680794">
-          Sipkens et al. (2020)</a>
-        for more information on the underlying analytical transfer functions. A
-        supporting repository with code to evaluate the PMA transfer functions is available
-        <a href="https://github.com/tsipkens/tfer-pma">here</a>
-        — including
-        <a href="https://github.com/tsipkens/mat-tfer-pma">Matlab</a>,
-        <a href="https://github.com/tsipkens/tfer-pma/tree/master/py">Python</a>, and
-        <a href="https://github.com/tsipkens/tfer-pma/tree/master/js">Javacsript</a> versions.
-        A separate Matlab version, which can be imported into larger projects
-        is also available
-        <a href="https://github.com/tsipkens/mat-tfer-pma">here</a>
-        (e.g., this package is imported into
-        <a href="https://github.com/tsipkens/bidias">bidias</a>).
-      </p>
-
-      <p align="justify">
-        <b>APM</b> (aerosol particle mass analyzer) conditions are achieved
-        when ω<sub>2</sub>/ω<sub>1</sub> = 1.
-        Typcialy <b>CPMA</b> (centrifugal particle mass analyzer) conditions
-        are achieved when ω<sub>2</sub>/ω<sub>1</sub> = 0.9696.
-        Another interesting condition occurs when doubling the length to 40 cm,
-        a scenario that can (very, very roughly) approximate two devices in series.
-        In this case, diffusion is much larger, resulting in smooth, Gaussian-like
-        curves even for m* ≈ 5 fg with distinct charging peaks.
-      </p>
-
-      <p align="justify">
-        We note that Case 1S, following from the approach proposed
-        <a href="https://doi.org/10.1016/0021-8502(95)00562-5">Ehara et al. (1996)</a>,
-        results in various anomalies. For example, in the default app settings, there is
-        an anomaly for the z = 1 transfer function, which appears as a linear increase
-        in the transfer function for m/m* > 2 (enable Case 1S below to see this).
-        This artifact is a consequence
-        of solving for the equilibrium raidus and demonstrates a limitation
-        of that approach. Other anomalies include problems with calculating the
-        uncharged (z = 0) contributions. The method is generally stable
-        for the ω<sub>2</sub>/ω<sub>1</sub> = 1, the case originally intended by
-        <a href="https://doi.org/10.1016/0021-8502(95)00562-5">Ehara et al. (1996)</a>.
-      </p>
-
-
-      <div class="head-div">
-        <div class="h2-container">
-          <h2>Visualization & controls</h2>
-        </div>
-      </div>
-
-      <p>
-        The default view shows contributions from
-        integer charge states z = 1 through 3.
-        All cases correspond to uniform flow
-        — for parabolic transfer functions see
-        <a href="https://doi.org/10.1080/02786826.2019.1680794">
-          Sipkens et al. (2020)</a>.
-        A few preset conditions:
-
-        <ol>
-          <li><a href="#hgraphic" id="setapm">APM conditions</a></li>
-          <li><a href="#hgraphic" id="setcpma">CPMA conditions</a></li>
-          <li><a href="#hgraphic" id="setehara_c">Ehara, Fig. 8c</a> (uniform flow only)</li>
-          <li><a href="#hgraphic" id="setolfertcollings_a">Olfert and Collings, Fig. 5a</a> (Couette CPMA curve)</li>
-        </ol>
-      </p>
-
-      <h3>Classifier and particle properties</h3>
-
-      <div class="control">
-        <span class="control-label">Inner radius</span>
-        <span class="control-unit">cm</span> <br>
-        <input class="textinput" id="r1num" type="number" min="1" max="20" step="0.01" value="0">
-      </div>
-      <div class="control">
-        <span class="control-label">Outer radius</span>
-        <span class="control-unit">cm</span> <br>
-        <input class="textinput" id="r2num" type="number" min="1" max="20" step="0.01" value="0">
-      </div>
-
-      <div class="control">
-        <span class="control-label">Length</span>
-        <span class="control-unit">cm</span> <br>
-        <input class="textinput" id="Lnum" type="number" value="20" min="1">
-      </div>
-
-      <br>
-
-      <div class="control">
-        <span class="control-label">Flow rate</span>
-        <span class="control-unit">LPM</span> <br>
-        <input class="textinput" id="Qnum" type="number" min="0.5" max="100" step="0.1" value="3">
-      </div>
-
-      <div class="control">
-        <span class="control-label">ω<sub>2</sub>/ω<sub>1</sub></span> <br>
-        <input class="textinput" id="omegahnum" type="number" min="0.5" max="1.1" step="0.001" value="0"> <br>
-        <span class="control-unit" style="line-height:10pt"></span>
-      </div>
-
-      <div class="control">
-        <span class="control-label">D<sub>m</sub></span> <br>
-        <input class="textinput" id="Dmnum" type="number" min="0.1" max="4" step="0.05" value="0.1">
-      </div>
-
-      <div class="control">
-        <span class="control-label">ρ<sub>eff,100</sub></span>
-        <span class="control-unit">kg/m³</span> <br>
-        <input class="textinput" id="rhonum" type="number" min="20" max="1e4" step="20" value="20">
-      </div>
-
-      <br>
-
-      <div class="control">
-        <span class="control-label">Integer charge states </span> <br>
-
-        <label class="cb" for="cbZ0">
-          <input type="checkbox" class="cbZ" id="cbZ0" value="0" checked>
-          <span class="cbspan">Uncharged</span>
-        </label> <br>
-
-        <label class="cb" for="cbZ1">
-          <input type="checkbox" class="cbZ" id="cbZ1" value="1" checked>
-          <span class="cbspan">z = 1</span>
-        </label> <br>
-
-        <label class="cb" for="cbZ2">
-          <input type="checkbox" class="cbZ" id="cbZ2" value="2" checked>
-          <span class="cbspan">z = 2</span>
-        </label> <br>
-
-        <label class="cb" for="cbZ3">
-          <input type="checkbox" class="cbZ" id="cbZ3" value="3" checked>
-          <span class="cbspan">z = 3</span>
-        </label> <br>
-
-        <label class="cb" for="cbZ4">
-          <input type="checkbox" class="cbZ" id="cbZ4" value="4" checked>
-          <span class="cbspan">z = 4</span>
-        </label>
-      </div>
-
-      <div class="control">
-        <span class="control-label">Include charging? </span>
-        <div style="line-height:11pt;">
-          <span class="control-unit" style="padding:0px;line-height:7pt;">Wiedensohler, z = 3
-            <br> Gopalakrishnan, z < 3 </span> </div> <label class="cb" for="fCharge">
-              <input type="checkbox" class="fCharge" id="fCharge" value="0" unchecked>
-              </label> <br>
-        </div>
-
-        <div class="control">
-          <span class="control-label" style="padding-top:0px;">Include Case 1S? </span>
-          <div style="line-height:11pt;">
-            <span class="control-unit">(Removed for clarity)</span> <br>
-          </div>
-          <label class="cb" for="f1S">
-            <input type="checkbox" class="fCharge" id="f1S" value="0" unchecked>
-          </label> <br>
-        </div>
-
-        <a class="anchor" id="hgraphic"></a>
-
-        <h3>Setpoint</h3>
-
-        <!-- Add sliders etc. -->
-        <div class="control" id="select-div">
-          <span class="control-label">Setpoint mode </span> <br>
-          <select id="sp-mode">
-            <option>Mass + Resolution</option>
-            <option>Mass + Voltage</option>
-            <option>Mass + Angular speed</option>
-          </select> <br>
-        </div>
-
-        <div class="control">
-          <span class="control-label" id="var1-name">Mass setpoint </span>
-          <span class="control-unit">fg</span> <br>
-          <input class="textinput" name="mSlider" id="mSlider" type="number" value="0.01" step="0.002" min="0.002">
-          <!-- <input type="range" name="mSlider" id="mSlider" min="1" max="23" value="8" class="slider">  -->
-        </div>
-
-        <div class="control">
-          <span class="control-label" id="var2-name">Resolution</span>
-          <span class="control-unit" id="var2-units"></span> <br>
-          <input class="textinput" name="RmSlider" id="RmSlider" type="number" value="5" step="0.5" min="0">
-          <!-- <input type="range" name="RmSlider" id="RmSlider" min="1" max="14" value="8" onchange="displayRmval(this.value);" class="slider"> <br> -->
-        </div>
-
-        <br>
-
-        <div class="control">
-          <span class="control-label" id="var3-name">Angular speed </span> <br>
-          ω = <div class="output-div" id="Wval">-</div> rad/s <br>
-          ω = <div class="output-div" id="Wrpmval">-</div> RPM
-        </div>
-
-        <div class="control">
-          <span class="control-label" id="var4-name">Voltage </span> <br>
-          V = <div class="output-div" id="Vval">-</div> V
-        </div>
-
-        <div class="control">
-          <span class="control-label" id="var5-name">Resolution </span> <br>
-          R<sub>m</sub> = <div class="output-div" id="Rmval2">-</div>
-        </div>
-
-        <div class="control" style="width:95%;display:inline-block">
-          <span class="control-label" style="padding-bottom:0px;">Mobility diameter @ (m*, 2m*, 3m*) </span>
-          <span class="control-unit"> nm</span> <br>
-          (<div class="output-div" id="dmval1">-</div>,
-          <div class="output-div" id="dmval2">-</div>,
-          <div class="output-div" id="dmval3">-</div>)
-        </div>
-
-        <div class="control" style="width:95%;display:inline-block">
-          <span class="control-label" style="padding-bottom:0px;">Specific mass @ (m*, 2m*, 3m*) </span>
-          <span class="control-unit"> kg/C</span> <br>
-          (<div class="output-div" id="sval1">-</div>,
-          <div class="output-div" id="sval2">-</div>,
-          <div class="output-div" id="sval3">-</div>)
-        </div>
-
-        <div id="myz" style="margin-top:10px;"></div>
-
-        <!-- Create a div where the graph will take place -->
-        <div id="my_dataviz"></div>
-
-        <h3>Legend</h3>
-        <div>
-          <div id="my_legend"></div>
-        </div>
-
-        <script src="docs/index.js"></script>
-
-
-        <div class="footer">
-
-          <b>Citing this work</b>
-
-          <div class="footer-note">
-            The analytical transfer functions are given in a journal article:
-          </div>
-
-          <div class="footer-note"  >
-            <span class="num" id="foot1">[1]</span>
-            T. A. Sipkens, J. S. Olfert, S. N. Rogak. 
-            New approaches to calculate the transfer function of particle mass analyzers. 
-            <i>Aerosol Science and Technology</i> <b>54</b>, 111-127 (2020).
-            <a style="display:inline-block;" href="https://doi.org/10.1080/02786826.2019.1680794">10.1080/02786826.2019.1680794</a>
-          </div>
-
-          <div class="footer-note">
-            This paper should be cited when referring to the underlying functions.
-          </div>
-
-          <div class="footer-note">
-            Code supporting this viz is open source and available in an
-            <a href="https://github.com/tsipkens/tfer-pma">associated repository</a> on GitHub.
-          </div>
-
-          <div class="footer-note">
-            Other code:
-            <a href="https://github.com/tsipkens">
-              <i class="fa-brands fa-github"></i>
-              @tsipkens
-            </a>
-          </div>
-
-          <br>
-
-          <b>Other reference</b>
-
-          <div class="footer-note">
-            <span class="num" id="foot1">[2]</span>
-            K. Ehara, C. Hagwood, K. J. Coakley. 
-            Novel method to classify aerosol particles according to their mass-to-charge ratio—aerosol particle mass analyser. 
-            <i>Journal of Aerosol Science</i> <b>27</b>, 217-234 (1996). 
-            <a style="display:inline-block;" href="https://doi.org/10.1016/0021-8502(95)00562-5">10.1016/0021-8502(95)00562-5</a>
-          </div>
-
-          <div class="footer-note">
-            <span class="num" id="foot1">[3]</span>
-            J. S. Olfert, N. Collings.
-            New method for particle mass classification—the Couette centrifugal particle mass analyzer. 
-            <i>Journal of Aerosol Science</i> <b>36</b>, 1338-1352 (2005).
-            <a style="display:inline-block;" href="https://doi.org/10.1016/j.jaerosci.2005.03.006">10.1016/j.jaerosci.2005.03.006</a>
-          </div>
-
-          <!-- <img src="imgs/CAAR.logo.v2.svg" style="width:30%;min-width:100px;"/>  -->
-    </div>
-
+   </footer>
 </body>
-
-<script>
-  // When the user scrolls down 50px from the top of the document, reformat header
-  window.onscroll = function () {
-    scrollFunction()
-  };
-
-  function scrollFunction() {
-    if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 60) {
-      if (dark) {
-        document.getElementById("header").style.borderBottom = "1px #242526 solid";
-        document.getElementById("header").style.boxShadow = "0px 0px 10px #111";
-      } else {
-        document.getElementById("header").style.borderBottom = "1px #DDD solid";
-        document.getElementById("header").style.boxShadow = "0px 0px 10px #F0F0F0";
-      }
-    } else {
-      if (dark) {
-        document.getElementById("header").style.borderBottom = "1px var(--background-color) solid";
-        document.getElementById("header").style.boxShadow = "none";
-      } else {
-        document.getElementById("header").style.borderBottom = "1px var(--background-color) solid";
-        document.getElementById("header").style.boxShadow = "none";
-      }
-    }
-  }
-  scrollFunction(); // initialize
-</script>
-
-
 </html>
