@@ -144,12 +144,12 @@
 
                <div class="panel">
                   <div class="stats" aria-live="polite">
-                     <div class="stat"><span>Angular speed</span><b id="out-omega">-</b><small id="out-rpm"></small></div>
                      <div class="stat"><span>Voltage</span><b id="out-V">-</b><small>V</small></div>
+                     <div class="stat"><span>Angular speed</span><b id="out-omega">-</b><small id="out-rpm"></small></div>
                      <div class="stat"><span>Resolution, R<sub>m</sub></span><b id="out-Rm">-</b></div>
                   </div>
                   <table class="mini">
-                     <thead><tr><th>Charge</th><th>Mass (fg)</th><th>Mobility diameter (nm)</th><th>Specific mass (kg/C)</th></tr></thead>
+                     <thead><tr><th>Charge</th><th>Mass (fg)</th><th>Mobility diameter (nm)</th><th>Mass / e (kg/C)</th></tr></thead>
                      <tbody id="out-table"></tbody>
                   </table>
                </div>
@@ -170,12 +170,13 @@
                <div class="panel">
                   <div class="panel-head"><h3>Setpoint</h3></div>
                   <div class="seg" id="modes" role="group" aria-label="Second setpoint variable">
-                     <button type="button" data-mode="Rm" aria-pressed="true">Resolution</button>
-                     <button type="button" data-mode="V" aria-pressed="false">Voltage</button>
-                     <button type="button" data-mode="omega" aria-pressed="false">Speed</button>
+                     <button type="button" data-mode="Rm" aria-pressed="true" title="Mass and resolution">m + R<sub>m</sub></button>
+                     <button type="button" data-mode="V" aria-pressed="false" title="Mass and voltage">m + V</button>
+                     <button type="button" data-mode="omega" aria-pressed="false" title="Mass and angular speed">m + &omega;</button>
+                     <button type="button" data-mode="Vomega" aria-pressed="false" title="Voltage and angular speed">V + &omega;</button>
                   </div>
                   <div class="fields">
-                     <div class="field"><label for="m">Mass, m*</label><div class="input"><input id="m" type="number" inputmode="decimal" step="any" min="0"><span class="unit">fg</span></div></div>
+                     <div class="field"><label for="m" id="m-label">Mass, m*</label><div class="input"><input id="m" type="number" inputmode="decimal" step="any" min="0"><span class="unit" id="m-unit">fg</span></div></div>
                      <div class="field"><label for="second" id="second-label">Resolution</label><div class="input" id="second-wrap"><input id="second" type="number" inputmode="decimal" step="any" min="0"><span class="unit" id="second-unit"></span></div></div>
                   </div>
                </div>

@@ -11,6 +11,7 @@
     Rm:    { label: 'Resolution',    unit: '',      digits: 4 },
     V:     { label: 'Voltage',       unit: 'V',     digits: 4 },
     omega: { label: 'Angular speed', unit: 'rad/s', digits: 4 },
+    Vomega: { label: 'Angular speed', unit: 'rad/s', digits: 4 },   // first field is then the voltage
   };
 
   const PRESETS = {
@@ -78,7 +79,13 @@
       Object.assign(prop, { r1: v.r1 / 100, r2: v.r2 / 100, L: v.L / 100, Q: v.Q / 1000 / 60, omega_hat: v.w });
       PMA.derive(prop);
       PMA.massMobility(prop, v.rho, v.Dm);
-      sp = PMA.setpoint(prop, v.m * 1e-18, state.mode, v.second);
+      if (state.mode === 'Vomega') {
+        // V is proportional to m* at fixed speed, so one trial setpoint fixes m*
+        const m0 = 1e-20, trial = PMA.setpoint(prop, m0, 'omega', v.second);
+        sp = PMA.setpoint(prop, m0 * v.m / trial.V, 'omega', v.second);
+      } else {
+        sp = PMA.setpoint(prop, v.m * 1e-18, state.mode, v.second);
+      }
       if (![sp.V, sp.omega, sp.Rm].every(Number.isFinite)) throw new Error('nonfinite');
     } catch (e) {
       setError(new Set(['second']), 'No solution for these conditions. Try a different setpoint or geometry.');
@@ -128,8 +135,14 @@
   /* ---------- setpoint mode ---------- */
 
   function setMode(mode, convert = true) {
-    if (convert && state.sp && Number.isFinite(state.sp[mode])) input.second.value = sig(state.sp[mode], SECOND[mode].digits);
+    const vo = mode === 'Vomega', sp = state.sp;
+    if (convert && sp && Number.isFinite(sp[vo ? 'omega' : mode])) {
+      input.m.value = sig(vo ? sp.V : sp.m_star * 1e18, 4);
+      input.second.value = sig(sp[vo ? 'omega' : mode], SECOND[mode].digits);
+    }
     state.mode = mode;
+    $('m-label').textContent = vo ? 'Voltage' : 'Mass, m*';
+    $('m-unit').textContent = vo ? 'V' : 'fg';
     $$('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     $('second-label').textContent = SECOND[mode].label;
     const u = $('second-unit');

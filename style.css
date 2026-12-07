@@ -398,7 +398,7 @@ p { text-align: left; padding: 5px 0; }
 
 .seg {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 2px;
   padding: 3px;
   margin-bottom: 12px;
@@ -408,6 +408,7 @@ p { text-align: left; padding: 5px 0; }
 }
 
 .seg button {
+  padding: 0 4px;
   height: 30px;
   color: var(--muted);
   background: none;
