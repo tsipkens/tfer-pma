@@ -61,7 +61,7 @@ class PMAPlot {
 
   layout() {
     const w = Math.max(280, this.host.clientWidth);
-    const h = Math.round(Math.min(400, Math.max(240, w * 0.48)));
+    const h = Math.round(Math.min(400, Math.max(w < 520 ? 190 : 240, w * (w < 520 ? 0.5 : 0.48))));
     this.w = w; this.h = h;
     this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     this.svg.setAttribute('height', h);

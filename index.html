@@ -63,7 +63,11 @@
 
    <header class="top">
       <div class="wrap head">
-         <a class="brand" href="#" aria-label="tfer-pma, back to top"><span class="brand-name">tfer-<b>pma</b></span></a>
+         <a class="brand" href="#" aria-label="tfer-pma, back to top">
+            <img class="logo logo-light" src="docs/imgs/logo-light.svg" alt="" aria-hidden="true" height="30">
+            <img class="logo logo-dark" src="docs/imgs/logo-dark.svg" alt="" aria-hidden="true" height="30">
+            <span class="brand-name">tfer-<b>pma</b></span>
+         </a>
          <nav class="nav" aria-label="Sections">
             <a data-nav="tool" href="#tool">Evaluator</a>
             <a data-nav="notes" href="#notes">Notes</a>
@@ -116,20 +120,18 @@
             <!-- plot and readouts -->
             <div class="tool-main">
                <div class="panel">
-                  <div class="plot-head">
-                     <h3>Transfer function</h3>
-                     <div class="chips" id="keys" role="group" aria-label="Cases to plot">
+                  <div class="plot-head"><h3>Transfer function</h3></div>
+                  <div class="controls">
+                     <div class="group"><span class="hint">Cases</span>
+                        <div class="chips" id="keys" role="group" aria-label="Cases to plot">
                         <button type="button" class="key" data-id="1C" aria-pressed="true" title="Case 1C: recommended over Case 1S"><i class="sw"></i>1C</button>
                         <button type="button" class="key" data-id="1C_diff" aria-pressed="true" title="Case 1C with diffusion"><i class="sw dash"></i>1C + diffusion</button>
                         <button type="button" class="key" data-id="1S" aria-pressed="false" title="Case 1S: Ehara et al. and Olfert and Collings"><i class="sw"></i>1S</button>
                         <button type="button" class="key" data-id="W1" aria-pressed="true" title="Case W1: exact, but only when &omega;2/&omega;1 = 1"><i class="sw thin"></i>W1</button>
                         <button type="button" class="key" data-id="W1_diff" aria-pressed="true" title="Case W1 with diffusion (&omega;2/&omega;1 = 1 only)"><i class="sw thin dash"></i>W1 + diffusion</button>
                      </div>
-                  </div>
-                  <div class="plot" id="plot"></div>
-                  <div class="plot-foot">
-                     <div class="group">
-                        <span class="hint">Charge states</span>
+                     </div>
+                     <div class="group"><span class="hint">Charge states</span>
                         <div class="chips" id="zs" role="group" aria-label="Integer charge states">
                            <button type="button" class="chip z" data-z="0" aria-pressed="true">0</button>
                            <button type="button" class="chip z" data-z="1" aria-pressed="true">+1</button>
@@ -137,9 +139,10 @@
                            <button type="button" class="chip z" data-z="3" aria-pressed="true">+3</button>
                            <button type="button" class="chip z" data-z="4" aria-pressed="true">+4</button>
                         </div>
+                        <button type="button" class="switch" id="charging" role="switch" aria-checked="false" title="Weights each charge state by its fraction: Gopalakrishnan below z = 3, Wiedensohler above"><i></i>Include charging</button>
                      </div>
-                     <button type="button" class="switch" id="charging" role="switch" aria-checked="false" title="Weights each charge state by its fraction: Gopalakrishnan below z = 3, Wiedensohler above"><i></i>Include charging</button>
                   </div>
+                  <div class="plot" id="plot"></div>
                </div>
 
                <div class="panel">
