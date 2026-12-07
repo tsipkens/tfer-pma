@@ -139,17 +139,19 @@
                            <button type="button" class="chip z" data-z="3" aria-pressed="true">+3</button>
                            <button type="button" class="chip z" data-z="4" aria-pressed="true">+4</button>
                         </div>
-                        <button type="button" class="switch" id="charging" role="switch" aria-checked="false" title="Weights each charge state by its fraction: Gopalakrishnan below z = 3, Wiedensohler above"><i></i>Include charging</button>
+                        <button type="button" class="switch" id="charging" role="switch" aria-checked="false" title="Weights each charge state by its fraction: Gopalakrishnan below z = 3, Wiedensohler above"><i></i><span class="long">Include charging</span><span class="short">Charging</span></button>
                      </div>
                   </div>
                   <div class="plot" id="plot"></div>
                </div>
 
                <div class="panel">
+                  <div class="panel-head"><h3>Outputs</h3></div>
                   <div class="stats" aria-live="polite">
-                     <div class="stat"><span>Voltage</span><b id="out-V">-</b><small>V</small></div>
-                     <div class="stat"><span>Angular speed</span><b id="out-omega">-</b><small id="out-rpm"></small></div>
-                     <div class="stat"><span>Resolution, R<sub>m</sub></span><b id="out-Rm">-</b></div>
+                     <div class="stat"><span>Mass set., <i>m</i>*</span><b id="out-m">-</b><small>fg</small></div>
+                     <div class="stat"><span>Voltage, <i>V</i></span><b id="out-V">-</b><small>V</small></div>
+                     <div class="stat"><span>Speed, ω</span><b id="out-omega">-</b><small>rad/s</small><small id="out-rpm" class="sub"></small></div>
+                     <div class="stat"><span>Resolution, <i>R</i><sub>m</sub></span><b id="out-Rm">-</b></div>
                   </div>
                   <table class="mini">
                      <thead><tr><th>Charge</th><th>Mass (fg)</th><th>Mobility diameter (nm)</th><th>Mass / e (kg/C)</th></tr></thead>
@@ -197,7 +199,7 @@
                </div>
 
                <div class="panel">
-                  <div class="panel-head"><h3>Particles</h3></div>
+                  <div class="panel-head"><h3>Particles properties</h3></div>
                   <div class="fields">
                      <div class="field"><label for="Dm" title="Mass-mobility exponent">Exponent, D<sub>m</sub></label><div class="input no-unit"><input id="Dm" type="number" inputmode="decimal" step="any" min="0"></div></div>
                      <div class="field"><label for="rho">&rho;<sub>eff,100</sub></label><div class="input"><input id="rho" type="number" inputmode="decimal" step="any" min="0"><span class="unit">kg/m&sup3;</span></div></div>

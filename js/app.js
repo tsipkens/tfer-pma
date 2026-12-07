@@ -120,8 +120,9 @@
   };
 
   function outputs(sp, prop) {
+    $('out-m').textContent = show(sp.m_star * 1e18);
     $('out-omega').textContent = show(sp.omega);
-    $('out-rpm').textContent = 'rad/s · ' + Math.round(sp.omega * 60 / (2 * Math.PI)).toLocaleString('en') + ' rpm';
+    $('out-rpm').textContent = Math.round(sp.omega * 60 / (2 * Math.PI)).toLocaleString('en') + ' rpm';
     $('out-V').textContent = show(sp.V);
     $('out-Rm').textContent = show(sp.Rm);
     const rows = [...state.zs].sort().filter(z => z > 0).map(z => {
