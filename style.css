@@ -80,9 +80,6 @@ a {
 
 a:hover { color: var(--foreground-color); }
 
-p { text-align: left; padding: 5px 0; }
-#about-div p, #code-div > p { max-width: 74ch; }   /* comfortable reading width */
-
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
 
 /* ---------- top bar ---------- */
@@ -287,8 +284,6 @@ h1 {
 .lede { margin-top: 8px; color: var(--muted); font-size: var(--fs-lg); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
-a.btn { text-decoration: none; }
-.btn.text { padding: 0 14px; }
 .btn i { font-size: var(--fs-sm); }
 
 h2 {
@@ -326,12 +321,10 @@ p { text-align: left; padding: 5px 0; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .panel h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
 .hint { color: var(--muted); font-size: var(--fs-sm); }
-.panel .hint { padding: 6px 0 0; }
 
 /* ---------- fields ---------- */
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
 .field { display: grid; gap: 4px; min-width: 0; }
-.field.wide { grid-column: 1 / -1; }
 .field > label { color: var(--muted); font-size: var(--fs-sm); }
 .field label sub { font-size: 0.75em; }
 
@@ -464,7 +457,7 @@ p { text-align: left; padding: 5px 0; }
 }
 
 .stat span { display: block; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
-.stat b { font-size: var(--fs-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat b { display: inline-block; font-size: var(--fs-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
 .stat small.sub { display: block; margin: 0; }
 .stat small { color: var(--muted); font-size: var(--fs-sm); margin-left: 4px; }
 
@@ -520,7 +513,6 @@ p { text-align: left; padding: 5px 0; }
 
 .plot-svg { display: block; width: 100%; overflow: visible; }
 .plot-svg text { fill: var(--muted); font-family: var(--font); font-size: var(--fs-sm); }
-.plot-svg .row-label { text-anchor: end; }
 .plot-svg .grid line { stroke: var(--line); stroke-width: 1; }
 .plot-svg .axis { stroke: color-mix(in srgb, var(--muted) 55%, var(--line)); stroke-width: 1; }
 .plot-svg .tick-x { text-anchor: middle; }
@@ -578,7 +570,6 @@ p { text-align: left; padding: 5px 0; }
   .controls .chip.z { min-width: 36px; padding: 0 6px; }
   .controls .switch { margin-left: auto; gap: 8px; }
   .switch i { width: 48px; }
-  .switch i::after { top: 4px; }
   .switch[aria-checked="true"] i::after { transform: translateX(16px); }
   .switch .long { display: none; }
   .switch .short { display: inline; }
@@ -592,9 +583,6 @@ p { text-align: left; padding: 5px 0; }
 .refs a { display: inline-block; }
 .refs p { padding: 2px 0 0; color: var(--muted); }
 
-.presets-note { margin: 10px 0 0; }
-.presets-note li { color: var(--muted); }
-
 /* ---------- footer ---------- */
 .foot { margin-top: 56px; border-top: var(--stroke) solid var(--line); color: var(--muted); font-size: var(--fs-sm); font-weight: 300; }
 .foot-in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 28px; }
@@ -606,7 +594,6 @@ p { text-align: left; padding: 5px 0; }
 ::-webkit-scrollbar-track { background-color: var(--background-color); }
 ::-webkit-scrollbar-thumb { background: var(--line); border: 4px solid var(--background-color); border-radius: 9px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-
 
 /* ---------- small screens: nav moves into the sidebar, tool stacks ---------- */
 @media (max-width: 960px) {

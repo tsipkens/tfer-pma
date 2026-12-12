@@ -119,12 +119,20 @@
     return o;
   };
 
+  /* a readout that changes swaps straight to its new value with a short fade-in */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function swap(el, text) {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!still.matches) el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
+  }
+
   function outputs(sp, prop) {
-    $('out-m').textContent = show(sp.m_star * 1e18);
-    $('out-omega').textContent = show(sp.omega);
-    $('out-rpm').textContent = Math.round(sp.omega * 60 / (2 * Math.PI)).toLocaleString('en') + ' rpm';
-    $('out-V').textContent = show(sp.V);
-    $('out-Rm').textContent = show(sp.Rm);
+    swap($('out-m'), show(sp.m_star * 1e18));
+    swap($('out-omega'), show(sp.omega));
+    swap($('out-rpm'), Math.round(sp.omega * 60 / (2 * Math.PI)).toLocaleString('en') + ' rpm');
+    swap($('out-V'), show(sp.V));
+    swap($('out-Rm'), show(sp.Rm));
     const rows = [...state.zs].sort().filter(z => z > 0).map(z => {
       const m = z * sp.m_star;
       const d = (m / prop.m0) ** (1 / prop.Dm);
