@@ -446,7 +446,9 @@ p { text-align: left; padding: 5px 0; }
 .switch[aria-checked="true"] i::after { transform: translateX(24px); }
 
 /* ---------- readouts ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; container-type: inline-size; }
+/* the tiles go 4 → 2 per row based on the space the outputs panel actually has, not the viewport */
+@container (max-width: 560px) { .stat { grid-column: span 2; } }
 
 .stat {
   min-width: 0;
@@ -456,7 +458,7 @@ p { text-align: left; padding: 5px 0; }
   border-radius: 12px;
 }
 
-.stat span { display: block; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+.stat span { display: block; color: var(--muted); font-size: var(--fs-sm); line-height: 1.25; overflow-wrap: anywhere; }
 .stat b { display: inline-block; font-size: var(--fs-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
 .stat small.sub { display: block; margin: 0; }
 .stat small { color: var(--muted); font-size: var(--fs-sm); margin-left: 4px; }
@@ -619,10 +621,6 @@ p { text-align: left; padding: 5px 0; }
   .intro { padding-top: 32px; }
   h2 { margin-top: 44px; }
   .panel { padding: 12px 12px 14px; }
-}
-
-@media (max-width: 420px) {
-  .stats { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
