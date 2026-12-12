@@ -516,8 +516,8 @@ p { text-align: left; padding: 5px 0; }
 .plot-svg .grid line { stroke: var(--line); stroke-width: 1; }
 .plot-svg .axis { stroke: color-mix(in srgb, var(--muted) 55%, var(--line)); stroke-width: 1; }
 .plot-svg .tick-x { text-anchor: middle; }
-.plot-svg .tick-y { text-anchor: end; dominant-baseline: central; }
-.plot-svg .y-title { text-anchor: middle; }
+.plot-svg .grid .peak { stroke: color-mix(in srgb, var(--muted) 60%, var(--line)); stroke-dasharray: 3 4; }
+.plot-svg .peak-label { fill: var(--foreground-color); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--tile); stroke-width: 4px; stroke-linejoin: round; }
 
 .plot-svg .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; transition: opacity 0.25s; }
 .plot-svg .line.thin { stroke-width: 1.25; }

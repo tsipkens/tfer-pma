@@ -16,7 +16,7 @@ class PMAPlot {
 
   constructor(host) {
     this.host = host;
-    this.m = { l: 52, r: 12, t: 22, b: 40 };
+    this.m = { l: 8, r: 8, t: 24, b: 38 };
     this.data = null;          // { x, series, visible, zs }
     this.shown = {};           // currently drawn y arrays (tweened)
     this.shownMax = 1;
@@ -60,12 +60,14 @@ class PMAPlot {
   }
 
   layout() {
-    const w = Math.max(280, this.host.clientWidth);
-    const h = Math.round(Math.min(400, Math.max(w < 520 ? 190 : 240, w * (w < 520 ? 0.5 : 0.48))));
+    const w = Math.max(260, this.host.clientWidth);
+    // taller on narrow screens, but never more than ~60% of the viewport height
+    const narrow = w < 520;
+    const cap = Math.max(260, Math.min(narrow ? 480 : 500, window.innerHeight * 0.62));
+    const h = Math.round(Math.min(cap, Math.max(260, w * (narrow ? 0.95 : 0.56))));
     this.w = w; this.h = h;
     this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     this.svg.setAttribute('height', h);
-    this.m.l = w < 420 ? 44 : 52;
     this.hit.setAttribute('x', this.m.l); this.hit.setAttribute('y', this.m.t);
     this.hit.setAttribute('width', w - this.m.l - this.m.r);
     this.hit.setAttribute('height', h - this.m.t - this.m.b);
@@ -77,23 +79,23 @@ class PMAPlot {
   sx(v) { return this.m.l + v / this.xMax * (this.w - this.m.l - this.m.r); }
   sy(v) { return this.h - this.m.b - v / this.shownMax * (this.h - this.m.t - this.m.b); }
 
-  static niceMax(v) {
-    if (!(v > 0)) return 1;
-    const p = 10 ** Math.floor(Math.log10(v)), f = v / p;
-    return (f <= 1 ? 1 : f <= 1.2 ? 1.2 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 5 ? 5 : 10) * p;
-  }
-
   static fmt(v) {
     if (v === 0) return '0';
     return Math.abs(v) < 0.01 ? v.toExponential(1) : +v.toPrecision(3) + '';
   }
 
-  targetMax() {
-    const { series, visible } = this.data;
+  /* Largest value over the visible series (or over all series if none are visible). */
+  static peak(series, visible, any = true) {
     let mx = 0;
     for (const id in series) if (visible[id]) for (const v of series[id]) if (v > mx) mx = v;
-    if (!mx) for (const id in series) for (const v of series[id]) if (v > mx) mx = v;
-    return PMAPlot.niceMax(mx * 1.04);
+    if (!mx && any) for (const id in series) for (const v of series[id]) if (v > mx) mx = v;
+    return mx;
+  }
+
+  // no y-axis: scale so the peak sits just below the charge-state tags
+  targetMax() {
+    const mx = PMAPlot.peak(this.data.series, this.data.visible);
+    return mx > 0 ? mx * 1.12 : 1;
   }
 
   /* ---------- updates ---------- */
@@ -154,24 +156,19 @@ class PMAPlot {
     if (!this.data) return;
     const { x, visible } = this.data, { l, r, t, b } = this.m, w = this.w, h = this.h;
 
-    // grid and axes
-    const yMax = this.shownMax;
-    const raw = yMax / 4, pw = 10 ** Math.floor(Math.log10(raw)), fr = raw / pw;
-    const dy = (fr <= 1 ? 1 : fr <= 2 ? 2 : fr <= 5 ? 5 : 10) * pw;
-    const ticks = [];
-    for (let v = 0; v <= yMax * 1.0001; v += dy) ticks.push(v);
-
+    // x-axis only; the y-scale is conveyed by a labelled line at the peak value
     let g = '', a = '';
-    for (const v of ticks) {
-      const y = this.sy(v);
-      g += `<line x1="${l}" x2="${w - r}" y1="${y}" y2="${y}"/>`;
-      a += `<text class="tick-y" x="${l - 8}" y="${y}">${PMAPlot.fmt(v)}</text>`;
-    }
     const xt = Math.floor(this.xMax);
     for (let v = 0; v <= xt; v++) a += `<text class="tick-x" x="${this.sx(v)}" y="${h - b + 18}">${v}</text>`;
     a += `<line class="axis" x1="${l}" x2="${w - r}" y1="${h - b}" y2="${h - b}"/>`;
     a += `<text class="tick-x" x="${(l + w - r) / 2}" y="${h - 6}">m / m*</text>`;
-    a += `<text class="y-title" transform="translate(12 ${(t + h - b) / 2}) rotate(-90)">Transfer function</text>`;
+    const pk = PMAPlot.peak(this.shown, visible, false);
+    if (pk > 0) {
+      const y = this.sy(pk);
+      g += `<line class="peak" x1="${l}" x2="${w - r}" y1="${y}" y2="${y}"/>`;
+      a += `<text class="peak-label" x="${l + 2}" y="${y + 15}">max ${PMAPlot.fmt(pk)}</text>`;
+    }
+    this.svg.setAttribute('aria-label', `Transfer function against the mass ratio m over m star${pk > 0 ? `, maximum ${PMAPlot.fmt(pk)}` : ''}`);
     this.gGrid.innerHTML = g;
     this.gAxes.innerHTML = a;
 
